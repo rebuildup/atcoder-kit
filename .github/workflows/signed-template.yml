@@ -1,4 +1,4 @@
-name: 署名付きRustテンプレートを更新
+name: 署名付き提出テンプレートを更新
 
 on:
   push:
@@ -41,27 +41,40 @@ jobs:
               raise ValueError("不正なコミットSHA")
 
           source = Path("rust/templates/contest.rs").read_text(encoding="utf-8")
-          header = (
-              f"// GH: rebuildup | AtCoder: rebuild | Data use: unrestricted\n"
-              f"// github.com/{repo}/tree/{sha[:12]}\n\n"
-          )
-          footer = "\n// Notes / refs:\n// -\n"
-          Path("rust/template.rs").write_text(header + source + footer, encoding="utf-8")
+
+          def signed_template(prefix, source=""):
+              header = (
+                  f"{prefix} GH: rebuildup | AtCoder: rebuild | Data use: unrestricted\n"
+                  f"{prefix} github.com/{repo}/tree/{sha[:12]}\n\n"
+              )
+              footer = f"{prefix} Notes / refs:\n{prefix} -\n"
+              return header + (source + "\n" if source else "") + footer
+
+          Path("rust/template.rs").write_text(signed_template("//", source), encoding="utf-8")
+          Path("python/template.py").write_text(signed_template("#"), encoding="utf-8")
           PY
 
       - name: 生成結果を検証
         run: |
           rustc --edition=2021 rust/template.rs -o /tmp/atcoder-kit-signed-template
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+
+          template = Path("python/template.py").read_text(encoding="utf-8")
+          if ast.parse(template).body:
+              raise ValueError("Pythonテンプレートに実行文が含まれています")
+          PY
 
       - name: 変更時だけコミット
         run: |
-          git add rust/template.rs
+          git add rust/template.rs python/template.py
           git diff --cached --check
-          if git diff --cached --quiet -- rust/template.rs; then
+          if git diff --cached --quiet -- rust/template.rs python/template.py; then
             echo "署名は最新のため更新不要"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "署名付きRustテンプレートを最新コミットに更新"
+          git commit -m "署名付き提出テンプレートを最新コミットに更新"
           git push origin HEAD:main
