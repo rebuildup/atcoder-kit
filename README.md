@@ -21,6 +21,17 @@
 
 同じトピックのページで、書き方・前提・注意点を確認する。**コード例は必要な部分だけ参照・転記**し、独立した`.rs`ファイルやコンパイル用仕組みを増やすこと自体を目的にしない。
 
+## Python
+
+**[Python提出テンプレート](python/template.py)** — キットの参照URLのみ。importや入力処理は必要なものだけ追加する。
+
+| 分野 | 探す内容 |
+| --- | --- |
+| 基礎 | [基本操作](python/基礎/基本操作.md) — 入出力・リスト・辞書・集合・ソート・ビット |
+| 標準ライブラリ | [頻出API](python/基礎/標準ライブラリ.md) — collections・itertools・bisect・heapq・math・functools |
+| アルゴリズム | [分野別目次](python/アルゴリズム/README.md) — 探索・配列・グラフ・DP・数学 |
+| 全体 | [Pythonの目次](python/README.md) |
+
 ## AtCoder
 
 [環境・ルールの目次](atcoder/README.md) — [cargo-compete・ac-test](atcoder/環境とツール.md)、[Tampermonkey](atcoder/Tampermonkey.md)、[利用ルール](atcoder/利用ルール.md)
