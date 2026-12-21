@@ -23,7 +23,7 @@
 
 ## Python
 
-**[Python提出テンプレート](python/template.py)** — キットの参照URLのみ。importや入力処理は必要なものだけ追加する。
+**[Python提出テンプレート](python/template.py)** — Rustと同じ署名・公開済みコミットURL・メモ／参考リンク欄のコメントのみ。importや入力処理は必要なものだけ追加する。両言語の署名はActionsで自動更新する。
 
 | 分野 | 探す内容 |
 | --- | --- |
