@@ -1,5 +1,5 @@
 # GH: rebuildup | AtCoder: rebuild | Data use: unrestricted
-# github.com/rebuildup/atcoder-kit/tree/d3623dc00106
+# github.com/rebuildup/atcoder-kit/tree/73287ca1eafa
 
 # Notes / refs:
 # -
