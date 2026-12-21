@@ -1,36 +1,11 @@
 # AtCoder Kit
 
-**競技プログラミングで必要な書き方を、すぐ探して参照するための個人用知識集。**
+| 言語 | 書き始める | A・Bの操作を探す | 解法を比べる |
+|---|---|---|---|
+| [Rust](rust/README.md) | [テンプレート](rust/template.rs) ・ [入出力](rust/01-基礎/入出力.md) | [基本操作](rust/01-基礎/基本操作.md) | [解法一覧](rust/02-アルゴリズム/README.md) |
+| [Python](python/README.md) | [テンプレート](python/template.py) ・ [入出力](python/01-基礎/入出力.md) | [基本操作](python/01-基礎/基本操作.md) | [解法一覧](python/02-アルゴリズム/README.md) |
 
-**言語 → 分野 → トピック**で分類する。主役は参照用Markdownで、提出コードや実行可能なパッケージの整備を目的とするものではない。
-
-## Rust
-
-**使う順序：** [テンプレート](rust/template.rs)をベースに書き、[分野別目次](rust/アルゴリズム/README.md)で必要な処理を探す。必要なときだけ[スニペット](rust/スニペット.md)を展開する。事前公開コードと外部出典の扱いは[利用ルール](atcoder/利用ルール.md)を参照。
-
-**[Rust提出テンプレート](rust/template.rs)** — `read<T>()` と空の`main()`を標準搭載。GitHub/AtCoderアカウントと短いコミットURLをActionsで自動記入。末尾にメモ・参考リンク欄。
-
-
-| 分野 | 探す内容 |
-| --- | --- |
-| 基礎 | [入出力](rust/基礎/入出力.md)・[Vec](rust/基礎/Vec.md)・[HashSet](rust/基礎/HashSet.md) — 入出力・可変長配列・重複除去 |
-| スニペット | [用途からスニペットを探す](rust/スニペット.md) — 解説と接頭辞を対応させて管理 |
-| アルゴリズム | [分野別の目次](rust/アルゴリズム/README.md) — [二分探索](rust/アルゴリズム/探索/二分探索.md)、[累積和](rust/アルゴリズム/配列/累積和.md)、[ソート](rust/アルゴリズム/ソート.md) |
-| 実践 | [文字列の区間クエリ](rust/実践/文字列の区間クエリ.md) — 実際のコードをもとに改善 |
-| 全体 | [Rustの目次](rust/README.md) — スニペット・参考実装も案内 |
-
-同じトピックのページで、書き方・前提・注意点を確認する。**コード例は必要な部分だけ参照・転記**し、独立した`.rs`ファイルやコンパイル用仕組みを増やすこと自体を目的にしない。
-
-## Python
-
-**[Python提出テンプレート](python/template.py)** — Rustと同じ署名・公開済みコミットURL・メモ／参考リンク欄のコメントのみ。importや入力処理は必要なものだけ追加する。両言語の署名はActionsで自動更新する。
-
-| 分野 | 探す内容 |
-| --- | --- |
-| 基礎 | [基本操作](python/基礎/基本操作.md) — 入出力・リスト・辞書・集合・ソート・ビット |
-| 標準ライブラリ | [頻出API](python/基礎/標準ライブラリ.md) — collections・itertools・bisect・heapq・math・functools |
-| アルゴリズム | [分野別目次](python/アルゴリズム/README.md) — 探索・配列・グラフ・DP・数学 |
-| 全体 | [Pythonの目次](python/README.md) |
+Rust は `read()`、Python は `input()` から始める。[Rustのスニペット](rust/スニペット.md) ・ [Python標準ライブラリ](python/01-基礎/標準ライブラリ.md)
 
 ## AtCoder
 

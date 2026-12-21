@@ -163,5 +163,53 @@
     "prefix": "gridvisit",
     "body": "fn can_visit(prev: [i64; 3], next: [i64; 3]) -> bool {\n    let dt = next[0] - prev[0];\n    let dx = (next[1] - prev[1]).abs();\n    let dy = (next[2] - prev[2]).abs();\n    let dist = dx + dy;\n    dist <= dt && (dt - dist) % 2 == 0\n}\n$0",
     "description": "障害物なしで毎秒上下左右に必ず1マス移動するときの到達判定。各配列は[t, x, y]"
+  },
+  "数列 (read)": {
+    "prefix": "readarr",
+    "body": [
+      "let n: usize = read();",
+      "let a: Vec<i64> = (0..n).map(|_| read()).collect();"
+    ],
+    "description": "数列（read 使用）"
+  },
+  "文字グリッド (read)": {
+    "prefix": "readgrid",
+    "body": [
+      "let h: usize = read();",
+      "let w: usize = read();",
+      "let g: Vec<Vec<u8>> = (0..h).map(|_| read::<String>().into_bytes()).collect();"
+    ],
+    "description": "文字グリッド（read 使用）"
+  },
+  "無向グラフ (read)": {
+    "prefix": "readg",
+    "body": [
+      "let n: usize = read();",
+      "let m: usize = read();",
+      "let mut g = vec![vec![]; n];",
+      "for _ in 0..m {",
+      "    let u = read::<usize>() - 1;",
+      "    let v = read::<usize>() - 1;",
+      "    g[u].push(v);",
+      "    g[v].push(u);",
+      "}"
+    ],
+    "description": "無向グラフ（read 使用）"
+  },
+  "重み付きグラフ (read)": {
+    "prefix": "readwg",
+    "body": [
+      "let n: usize = read();",
+      "let m: usize = read();",
+      "let mut g = vec![vec![]; n];",
+      "for _ in 0..m {",
+      "    let u = read::<usize>() - 1;",
+      "    let v = read::<usize>() - 1;",
+      "    let w: i64 = read();",
+      "    g[u].push((v, w));",
+      "    g[v].push((u, w));",
+      "}"
+    ],
+    "description": "重み付きグラフ（read 使用）"
   }
 }
