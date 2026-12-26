@@ -8,6 +8,21 @@
 
 1つ先または2つ先の足場へ移動し、高さの差の絶対値を支払う最小コスト。O(N)。
 
+空でない高さ列 `h` から `ans` を求める。
+
+```python
+n = len(h)
+dp = [0] * n
+for i in range(1, n):
+    dp[i] = dp[i - 1] + abs(h[i] - h[i - 1])
+    if i >= 2:
+        dp[i] = min(dp[i], dp[i - 2] + abs(h[i] - h[i - 2]))
+ans = dp[-1]
+```
+
+<details>
+<summary>関数で使う場合（frog）</summary>
+
 ```python
 def frog(h):
     n = len(h)
@@ -19,11 +34,26 @@ def frog(h):
     return dp[-1]
 ```
 
+</details>
+
 hは空でない。dp[i]は足場iへの最小コスト。
 
 ## 0/1ナップサック
 
 各品物を1回まで選び、重さW以下で価値を最大化。O(NW)、メモリO(W)。
+
+容量 `W` と (重さ, 価値) の列 `items` から `ans` を求める。
+
+```python
+dp = [0] * (W + 1)
+for w, v in items:
+    for j in range(W, w - 1, -1):
+        dp[j] = max(dp[j], dp[j - w] + v)
+ans = dp[W]
+```
+
+<details>
+<summary>関数で使う場合（knapsack）</summary>
 
 ```python
 def knapsack(W, items):
@@ -33,6 +63,8 @@ def knapsack(W, items):
             dp[j] = max(dp[j], dp[j - w] + v)
     return dp[W]
 ```
+
+</details>
 
 重さは非負整数。dp[j]は容量j以下の最大価値。後ろから更新して同じ品物の再使用を防ぐ。
 

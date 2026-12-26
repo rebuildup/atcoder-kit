@@ -4,6 +4,85 @@
 
 **使いどころ：** 要素を「選ぶ／選ばない」、数字の間を「区切る／区切らない」、スイッチを「ON／OFF」など、**独立した2択が少数あるとき**。全部の組み合わせを調べられる。
 
+## Rustの最小パターン
+
+`k` 個の2択があるときは `2^k` 通り。`1usize << k` が `2^k` を表す。
+
+展開 `bitall`（`k: usize`、`k < usize::BITS as usize`）。[二択](#二択から選ぶ) ・ [接続先](#接続先を数える) ・ [固定個数](全探索.md#3個まで選ぶ)
+
+```rust
+for mask in 0..(1usize << k) {
+    // この候補だけの状態を初期化
+    for i in 0..k {
+        if (mask >> i) & 1 == 1 {
+            // 1 の処理
+        } else {
+            // 0 の処理
+        }
+    }
+    // 全員の選択が決まってから評価し、答えを更新
+}
+```
+
+- `mask >> i`：`i` 個右へずらし、確認したいbitを一番右へ持ってくる。
+- `& 1`：一番右のbitだけ取り出す。結果は0か1。
+- `(mask >> i) & 1 == 1`：`i` 番目が1かどうか調べる。
+- 同じ判定は `mask & (1usize << i) != 0` と書くこともできる。
+- 内側のループが**どの選択肢（位置）か**、外側が**どの組み合わせか**を表す。
+
+例：`mask = 0b101` のとき、`(mask >> 1) & 1` は `0`、`(mask >> 2) & 1` は `1`。
+
+人数なら K、スイッチなら N、長さ N ≥ 1 の列の隙間なら N−1 がbit数。選択数は `mask.count_ones() as usize`。mask 順は個数順ではない。存在判定は早期終了できるが、最大・最小は全候補を比較する。
+
+### 二択から選ぶ
+
+`n: usize`、`cd` は人ごとの二択、`ab` は得点条件。どちらも `Vec<(usize, usize)>` で番号は1〜N。入力は借用し、皿の状態だけ毎回作り直す。
+
+```rust
+let k = cd.len();
+let mut ans = 0usize;
+for mask in 0..(1usize << k) {
+    let mut placed = vec![false; n + 1];
+    for (i, &(c, d)) in cd.iter().enumerate() {
+        let x = if (mask >> i) & 1 == 1 { c } else { d };
+        placed[x] = true;
+    }
+    let mut score = 0usize;
+    for &(a, b) in &ab {
+        if placed[a] && placed[b] {
+            score += 1;
+        }
+    }
+    ans = ans.max(score);
+}
+```
+
+### 接続先を数える
+
+テンプレートの `read()` を使用。入力は N M、続く M 行は個数とスイッチ番号（1始まり）、最後に期待する偶奇 M 個。N は usize のビット幅未満。
+
+```rust
+let n: usize = read();
+let m: usize = read();
+let mut lights = Vec::new();
+for _ in 0..m {
+    let k: usize = read();
+    let ids: Vec<usize> = (0..k).map(|_| read()).collect();
+    lights.push(ids);
+}
+let p: Vec<usize> = (0..m).map(|_| read()).collect();
+let mut ans = 0usize;
+for mask in 0..(1usize << n) {
+    let ok = lights.iter().zip(&p).all(|(ids, &parity)| {
+        let count: usize = ids.iter().map(|&x| (mask >> (x - 1)) & 1).sum();
+        count % 2 == parity
+    });
+    if ok {
+        ans += 1;
+    }
+}
+```
+
 ## まず、bitを使わずに考える
 
 3個のスイッチがあれば、各スイッチはONかOFFの2択。全体では `2 × 2 × 2 = 8` 通り。
@@ -26,32 +105,6 @@
 | `111` | 1 | 1 | 1 | 0, 1, 2 |
 
 `mask` を0から7まで増やすだけで8通りを列挙できる。
-
-## Rustの最小パターン
-
-`k` 個の2択があるときは `2^k` 通り。`1usize << k` が `2^k` を表す。
-
-```rust
-// k: 選択肢の数
-for mask in 0..(1usize << k) {
-    for i in 0..k {
-        if (mask >> i) & 1 == 1 {
-            // i番目の選択は「する」
-        } else {
-            // i番目の選択は「しない」
-        }
-    }
-    // ここでmask 1通り分の判定・集計
-}
-```
-
-- `mask >> i`：`i` 個右へずらし、確認したいbitを一番右へ持ってくる。
-- `& 1`：一番右のbitだけ取り出す。結果は0か1。
-- `(mask >> i) & 1 == 1`：`i` 番目が1かどうか調べる。
-- 同じ判定は `mask & (1usize << i) != 0` と書くこともできる。
-- 内側のループが**どの選択肢（位置）か**、外側が**どの組み合わせか**を表す。
-
-例：`mask = 0b101` のとき、`(mask >> 1) & 1` は `0`、`(mask >> 2) & 1` は `1`。
 
 ## 応用1：部分集合を選ぶ（選ぶ・選ばない）
 
