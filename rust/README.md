@@ -2,6 +2,33 @@
 
 [提出テンプレート](template.rs) ・ [入出力](01-基礎/入出力.md) ・ [基本操作](01-基礎/基本操作.md) ・ [解法比較](02-アルゴリズム/README.md)
 
+## 頻出記法
+
+[bit全探索](02-アルゴリズム/bit全探索.md#rustの最小パターン) ・ [3個まで選ぶ](02-アルゴリズム/全探索.md#3個まで選ぶ) ・ [二択から選ぶ](02-アルゴリズム/bit全探索.md#二択から選ぶ) ・ [スイッチ](02-アルゴリズム/bit全探索.md#接続先を数える)
+
+テンプレートの `read()` を使用。配列を並べ替えるなら `let mut a`。文字列の添字はバイト単位で、ここでは ASCII を想定。
+
+- **整数・文字列**　`let n: usize = read();` ・ `let s: String = read();`
+- **2整数**　`let (n, m) = (read::<usize>(), read::<usize>());`
+- **数列**　`let a: Vec<i64> = (0..n).map(|_| read()).collect();`
+- **ペア列**　`let ab: Vec<(usize, usize)> = (0..m).map(|_| (read(), read())).collect();`
+- **個数＋番号列**　`let k: usize = read();` ・ `let ids: Vec<usize> = (0..k).map(|_| read()).collect();`
+- **出力**　`println!("{ans}");` ・ `println!("{}", a.iter().map(i64::to_string).collect::<Vec<_>>().join(" "));`
+- **初期化**　`let mut seen = vec![false; n + 1];` ・ `let mut g = vec![vec![0; w]; h];`
+- **添字と値**　`for (i, &x) in a.iter().enumerate() { }`
+- **ペア・並行走査**　`for &(x, y) in &ab { }` ・ `for (x, y) in a.iter().zip(&b) { }`
+- **昇順・降順**　`a.sort_unstable();` ・ `a.sort_unstable_by(|x, y| y.cmp(x));`
+- **合計・正の個数**　`a.iter().sum::<i64>()` ・ `a.iter().filter(|&&x| x > 0).count()`
+- **全て・どれか**　`a.iter().all(|&x| x > 0)` ・ `a.iter().any(|&x| x > 0)`
+- **最小・最大を更新**　`ans = ans.min(x);` ・ `ans = ans.max(x);`
+- **区間・置換**　`&s[l..r]` ・ `s.replace("a", "b")`
+- **桁を数値へ**　`let digits: Vec<_> = s.bytes().map(|c| c - b'0').collect();`
+- **bit・個数**　`(mask >> i) & 1` ・ `mask.count_ones()`
+
+`for x in a` は Vec を消費する。再度使うなら `for &x in &a`。`usize` の 0 から 1 を引かない。
+
+## 目的から探す
+
 **入力と出力**　[数列](01-基礎/入出力.md#数列) ・ [文字列](01-基礎/入出力.md#文字列) ・ [ペア列](01-基礎/入出力.md#ペア列) ・ [整数行列](01-基礎/入出力.md#整数行列) ・ [文字グリッド](01-基礎/入出力.md#文字グリッド) ・ [無向グラフ](01-基礎/入出力.md#無向グラフ) ・ [重み付きグラフ](01-基礎/入出力.md#重み付きグラフ) ・ [区間クエリ](01-基礎/入出力.md#区間クエリ) ・ [出力](01-基礎/入出力.md#出力) ・ [空白区切り](01-基礎/入出力.md#空白区切り)
 
 **基本操作**　[文字列](01-基礎/基本操作.md#文字列) ・ [置換](01-基礎/基本操作.md#置換) ・ [桁と数値](01-基礎/基本操作.md#桁と数値) ・ [ビット](01-基礎/基本操作.md#ビット) ・ [配列](01-基礎/基本操作.md#配列) ・ [集計](01-基礎/基本操作.md#集計)
