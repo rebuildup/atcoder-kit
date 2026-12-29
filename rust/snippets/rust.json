@@ -228,5 +228,32 @@
       "}"
     ],
     "description": "k 個の二択を列挙し、候補ごとに状態を作り評価する"
+  },
+  "前後関係から順番を復元する": {
+    "prefix": "nextorder",
+    "body": [
+      "let mut nxt = std::collections::HashMap::new();",
+      "for (i, &prev) in a.iter().enumerate() {",
+      "    nxt.insert(prev, i as i64 + 1);",
+      "}",
+      "let mut cur = -1_i64;",
+      "let mut order = Vec::new();",
+      "for _ in &a {",
+      "    cur = nxt[&cur];",
+      "    order.push(cur.to_string());",
+      "}",
+      "println!(\"{}\", order.join(\" \"));"
+    ],
+    "description": "直前の人 → 次の人（a: Vec<i64>）"
+  },
+  "値から出現位置を逆引きする": {
+    "prefix": "poslist",
+    "body": [
+      "let mut pos = std::collections::HashMap::<i64, Vec<usize>>::new();",
+      "for (i, &x) in a.iter().enumerate() {",
+      "    pos.entry(x).or_default().push(i + 1);",
+      "}"
+    ],
+    "description": "値 → 出現位置の一覧（a: Vec<i64>）"
   }
 }
