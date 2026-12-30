@@ -1,5 +1,5 @@
 // GH: rebuildup | AtCoder: rebuild | Data use: unrestricted
-// github.com/rebuildup/atcoder-kit/tree/4d655624f767
+// github.com/rebuildup/atcoder-kit/tree/bfeb99d77245
 
 use std::io::*;
 fn read<T:std::str::FromStr>()->T{
