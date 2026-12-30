@@ -255,5 +255,131 @@
       "}"
     ],
     "description": "値 → 出現位置の一覧（a: Vec<i64>）"
+  },
+  "和が K になる空でない連続区間はいくつか": {
+    "prefix": "sumcount",
+    "body": [
+      "let mut seen = std::collections::HashMap::from([(0i64, 1i64)]);",
+      "let (mut s, mut ans) = (0i64, 0i64);",
+      "for &x in &a {",
+      "    s += x;",
+      "    ans += seen.get(&(s - k)).copied().unwrap_or(0);",
+      "    *seen.entry(s).or_default() += 1;",
+      "}"
+    ],
+    "description": "a: Vec<i64>, k: i64"
+  },
+  "i < j で Aᵢ + Aⱼ = j − i となる組": {
+    "prefix": "paircount",
+    "body": [
+      "let mut seen = std::collections::HashMap::<i64, i64>::new();",
+      "let mut ans = 0i64;",
+      "for (idx, &x) in a.iter().enumerate() {",
+      "    let j = idx as i64 + 1;",
+      "    ans += seen.get(&(j - x)).copied().unwrap_or(0);",
+      "    *seen.entry(j + x).or_default() += 1;",
+      "}"
+    ],
+    "description": "a: Vec<i64>"
+  },
+  "連続 K 個に含まれる種類数の最大値": {
+    "prefix": "windowk",
+    "body": [
+      "let mut freq = std::collections::HashMap::<i64, usize>::new();",
+      "let mut ans = 0usize;",
+      "for (r, &x) in a.iter().enumerate() {",
+      "    *freq.entry(x).or_default() += 1;",
+      "    if r >= k {",
+      "        let y = a[r - k];",
+      "        let count = freq.get_mut(&y).unwrap();",
+      "        *count -= 1;",
+      "        if *count == 0 {",
+      "            freq.remove(&y);",
+      "        }",
+      "    }",
+      "    if r + 1 >= k {",
+      "        ans = ans.max(freq.len());",
+      "    }",
+      "}"
+    ],
+    "description": "a: Vec<i64>, k: usize（1 ≤ k ≤ a.len()）"
+  },
+  "昨日と同じ活動を避けて合計を最大化": {
+    "prefix": "dpday",
+    "body": [
+      "let mut dp = vec![a[0]];",
+      "for d in 1..a.len() {",
+      "    let [x, y, z] = dp[d - 1];",
+      "    let [u, v, w] = a[d];",
+      "    dp.push([y.max(z) + u, x.max(z) + v, x.max(y) + w]);",
+      "}",
+      "let ans = *dp.last().unwrap().iter().max().unwrap();"
+    ],
+    "description": "a: Vec<[i64; 3]>（N ≥ 1）"
+  },
+  "毎日、休養か練習を選び体力上限を守る": {
+    "prefix": "dpenergy",
+    "body": [
+      "let mut dp = vec![vec![-1i64; x + 1]; days.len() + 1];",
+      "dp[0][x] = 0;",
+      "for (d, &(t, s)) in days.iter().enumerate() {",
+      "    for h in 0..=x {",
+      "        let v = dp[d][h];",
+      "        if v < 0 { continue; }",
+      "        let nxt = &mut dp[d + 1];",
+      "        let rest = h.saturating_add(r).min(x);",
+      "        nxt[rest] = nxt[rest].max(v);",
+      "        if h >= s {",
+      "            nxt[h - s] = nxt[h - s].max(v + t);",
+      "        }",
+      "    }",
+      "}",
+      "let ans = *dp.last().unwrap().iter().max().unwrap();"
+    ],
+    "description": "days: Vec<(i64, usize)>（練習量 t, 消費 s）, x, r: usize（初期・最大体力、回復量）。全て非負"
+  },
+  "開始時刻から終了直前までの使用量が容量を超えるか": {
+    "prefix": "imoscap",
+    "body": [
+      "let end = events.iter().map(|x| x.1).max().unwrap_or(0);",
+      "let mut diff = vec![0i64; end + 1];",
+      "for &(s, e, p) in &events {",
+      "    diff[s] += p;",
+      "    diff[e] -= p;",
+      "}",
+      "let mut used = 0i64;",
+      "let mut ok = true;",
+      "for delta in diff {",
+      "    used += delta;",
+      "    if used > cap {",
+      "        ok = false;",
+      "        break;",
+      "    }",
+      "}"
+    ],
+    "description": "events: Vec<(usize, usize, i64)>（開始 s, 終了 e, 量 p）, cap: i64。s ≤ e、量・容量は非負"
+  },
+  "壁を避けて上下左右に進む最小手数": {
+    "prefix": "gridsteps",
+    "body": [
+      "let (h, w) = (grid.len(), grid[0].len());",
+      "let mut dist = vec![vec![-1i64; w]; h];",
+      "dist[start.0][start.1] = 0;",
+      "let mut q = std::collections::VecDeque::from([start]);",
+      "while let Some((y, x)) = q.pop_front() {",
+      "    for (dy, dx) in [(1isize, 0isize), (-1, 0), (0, 1), (0, -1)] {",
+      "        let (ny, nx) = (y as isize + dy, x as isize + dx);",
+      "        if ny < 0 || nx < 0 || ny >= h as isize || nx >= w as isize {",
+      "            continue;",
+      "        }",
+      "        let (ny, nx) = (ny as usize, nx as usize);",
+      "        if grid[ny][nx] == b'#' || dist[ny][nx] != -1 { continue; }",
+      "        dist[ny][nx] = dist[y][x] + 1;",
+      "        q.push_back((ny, nx));",
+      "    }",
+      "}",
+      "let ans = dist[goal.0][goal.1];"
+    ],
+    "description": "grid: Vec<Vec<u8>>（各行の ASCII バイト列）, start, goal: (usize, usize)（行, 列）"
   }
 }
