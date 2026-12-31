@@ -381,5 +381,74 @@
       "let ans = dist[goal.0][goal.1];"
     ],
     "description": "grid: Vec<Vec<u8>>（各行の ASCII バイト列）, start, goal: (usize, usize)（行, 列）"
+  },
+  "Read readpairs": {
+    "prefix": "readpairs",
+    "body": [
+      "let n: usize = read();",
+      "let mut ab: Vec<(i64, i64)> = (0..n).map(|_| (read(), read())).collect();"
+    ],
+    "description": "N と N 組の整数を並べ替え可能な ab に読む"
+  },
+  "Read readitems": {
+    "prefix": "readitems",
+    "body": [
+      "let n: usize = read();",
+      "let capacity: usize = read();",
+      "let mut dp = vec![0_i64; capacity + 1];",
+      "for _ in 0..n {",
+      "    let w: usize = read();",
+      "    let v: i64 = read();",
+      "    for j in (w..=capacity).rev() {",
+      "        dp[j] = dp[j].max(dp[j - w] + v);",
+      "    }",
+      "}",
+      "println!(\"{}\", dp[capacity]);"
+    ],
+    "description": "N W と重さ・価値を読みながら 0/1 ナップサックを解く"
+  },
+  "Read readmatrix": {
+    "prefix": "readmatrix",
+    "body": [
+      "let h: usize = read();",
+      "let w: usize = read();",
+      "let a: Vec<Vec<i64>> = (0..h)",
+      "    .map(|_| (0..w).map(|_| read()).collect())",
+      "    .collect();"
+    ],
+    "description": "H W と H 行 W 列の整数を a に読む"
+  },
+  "Read rectqueries": {
+    "prefix": "rectqueries",
+    "body": [
+      "let mut s = vec![vec![0_i64; w + 1]; h + 1];",
+      "for i in 1..=h {",
+      "    for j in 1..=w {",
+      "        s[i][j] = s[i-1][j] + s[i][j-1] - s[i-1][j-1] + a[i-1][j-1];",
+      "    }",
+      "}",
+      "",
+      "let q: usize = read();",
+      "for _ in 0..q {",
+      "    let t = read::<usize>() - 1;",
+      "    let l = read::<usize>() - 1;",
+      "    let bottom: usize = read();",
+      "    let right: usize = read();",
+      "    println!(\"{}\", s[bottom][right] - s[t][right] - s[bottom][l] + s[t][l]);",
+      "}"
+    ],
+    "description": "h, w, a 取得済み。Q と1始まり両端含みの長方形を読み、和を出力"
+  },
+  "Read readgroups": {
+    "prefix": "readgroups",
+    "body": [
+      "let mut groups = Vec::new();",
+      "for _ in 0..m {",
+      "    let k: usize = read();",
+      "    let ids: Vec<usize> = (0..k).map(|_| read()).collect();",
+      "    groups.push(ids);",
+      "}"
+    ],
+    "description": "m 取得済み。K と K 個の番号を m 行読む"
   }
 }
